@@ -46,6 +46,9 @@ build:
 deploy:dev:
   stage: deploy-dev
   image: maven:3.6-jdk-8-alpine
+  cache:
+    paths:
+      - repo/
   only:
     refs:
       - dev
@@ -54,8 +57,12 @@ deploy:dev:
 
 deploy:prod:
   stage: deploy-prod
+  image: maven:3.6-jdk-8-alpine
+  cache:
+    paths:
+      - repo/
   only:
     refs:
       - master
   script:
-    - docker tag $IMAGE IMAGE_REL && docker push IMAGE_REL
+    - mvn -Dmaven.repo.local=repo -DskipTests --settings ./settings.xml deploy

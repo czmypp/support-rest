@@ -62,7 +62,7 @@
         <repository>
             <id>nexus-releases</id>
             <name>Releases name</name>
-            <url>http://nexus.hitotek.com/repository/maven-releases/</url>
+            <url>http://nexus.hitotek.com/repository/hitotek-releases/</url>
         </repository>
         <snapshotRepository>
             <id>nexus-snapshots</id>
