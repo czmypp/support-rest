@@ -1,0 +1,61 @@
+stages:
+  - lint
+  - build
+  - test
+  - deploy-dev
+  - deploy-prod
+  - clean
+  - deploy-doc
+
+variables:
+  TAG: ${CI_COMMIT_SHA}
+  IMAGE: genius-auth:${CI_COMMIT_SHA}
+  IMAGE_DEV: $CI_REGISTRY/deploy/authentication-center/genius-dev
+  IMAGE_REL: $CI_REGISTRY/deploy/authentication-center/genius-release
+
+code-lint:
+  stage: lint
+  script:
+    - echo "TODO - Code pc-lint"
+
+build:
+  stage: build
+  image: maven:3.6-jdk-8-alpine
+  only:
+    changes:
+      - Dockerfile*
+      - "**/*.java"
+      - "**/*.xml"
+      - build.sh
+      - "**/*.yml"
+      - "**/*.yaml"
+  except:
+    changes:
+      - "**/*.md"
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 5min
+  cache:
+    paths:
+      - repo/
+  script:
+    - export NAME="support-rest-${TAG}"
+    - ./build.sh
+
+deploy:dev:
+  stage: deploy-dev
+  image: maven:3.6-jdk-8-alpine
+  only:
+    refs:
+      - dev
+  script:
+    - mvn deploy
+
+deploy:prod:
+  stage: deploy-prod
+  only:
+    refs:
+      - master
+  script:
+    - docker tag $IMAGE IMAGE_REL && docker push IMAGE_REL
