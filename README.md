@@ -1,0 +1,1 @@
+mybatis-plus单表操作通用方法
