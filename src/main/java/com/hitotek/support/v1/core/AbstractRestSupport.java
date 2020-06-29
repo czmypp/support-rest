@@ -210,7 +210,6 @@ public abstract class AbstractRestSupport<T, S extends IService<T>> {
                 }
                 // between
                 Object[] between = this.reflex(multipartData.getStringPart("between"), type);
-
                 // 判断是否有两个值组成范围，超过两个数据只取前两个值
                 if (!Objects.isNull(between) && between.length >=2) {
                     wrapper.between( key, between[0], between[1]);
