@@ -50,7 +50,7 @@ deploy:dev:
     refs:
       - dev
   script:
-    - mvn deploy
+    - mvn -Dmaven.repo.local=repo -DskipTests --settings ./settings.xml deploy
 
 deploy:prod:
   stage: deploy-prod
