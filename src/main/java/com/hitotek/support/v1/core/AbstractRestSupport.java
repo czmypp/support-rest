@@ -143,7 +143,7 @@ public abstract class AbstractRestSupport<T, S extends IService<T>> {
             Set<String> keys = query.keySet();
             for (String tk : keys) {
 
-                String key = getAlias(tk);
+                String key = getAlias(KeyWeapons.convertLine(tk));
 
                 Field field = this.cachedField.get(tk);
 
@@ -211,8 +211,8 @@ public abstract class AbstractRestSupport<T, S extends IService<T>> {
                 // between
                 Object[] between = this.reflex(multipartData.getStringPart("between"), type);
                 // 判断是否有两个值组成范围，超过两个数据只取前两个值
-                if (!Objects.isNull(between) && between.length >=2) {
-                    wrapper.between( key, between[0], between[1]);
+                if (!Objects.isNull(between) && between.length >= 2) {
+                    wrapper.between(key, between[0], between[1]);
                 }
             }
         }
