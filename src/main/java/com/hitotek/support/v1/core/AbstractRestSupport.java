@@ -237,7 +237,7 @@ public abstract class AbstractRestSupport<T, S extends IService<T>> {
      * @param id 主键
      * @return 响应结果
      */
-    public ResponseEntity<Data> queryById(Long id) {
+    public ResponseEntity<Data> queryById(Long id, Callback<MultipartData> callback) {
         T target = service.getById(id);
 
         // 找不到数据
@@ -250,13 +250,23 @@ public abstract class AbstractRestSupport<T, S extends IService<T>> {
                             .attach());
         }
 
+        MultipartData data = new MultipartData().parties(target);
+
+        if (null != callback) {
+            callback.beforeReturn(data);
+        }
+
         // 查到数据
         return ResponseEntity.status(HttpStatus.OK)
                 .body(DataFactory
                         .createSuccess()
                         .plugin()
-                        .data(target)
+                        .data(data)
                         .attach());
+    }
+
+    public ResponseEntity<Data> queryById(Long id) {
+        return queryById(id, null);
     }
 
 
