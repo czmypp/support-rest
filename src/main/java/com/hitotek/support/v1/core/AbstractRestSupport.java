@@ -301,7 +301,7 @@ public abstract class AbstractRestSupport<T, S extends IService<T>> {
                 .body(DataFactory
                         .createSuccess()
                         .plugin()
-                        .code(HttpStatus.OK.value())
+                        .data(id)
                         .attach());
     }
 
@@ -331,6 +331,7 @@ public abstract class AbstractRestSupport<T, S extends IService<T>> {
                 .body(DataFactory
                         .createSuccess()
                         .plugin()
+                        .data(target)
                         .attach());
     }
 
