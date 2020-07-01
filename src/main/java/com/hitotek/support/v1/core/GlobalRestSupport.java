@@ -5,6 +5,7 @@ import core.Data;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.io.File;
 import java.io.IOException;
 
 
@@ -22,7 +23,11 @@ public abstract class GlobalRestSupport implements ResourceManager {
      * @param multipartFile 文件
      * @return 响应结果
      */
+    public ResponseEntity<Data> transfer(MultipartFile multipartFile, AbstractRestSupport.Callback<File> callback) throws IOException {
+        return this.upload(multipartFile, callback);
+    }
+
     public ResponseEntity<Data> transfer(MultipartFile multipartFile) throws IOException {
-        return this.upload(multipartFile);
+        return this.transfer(multipartFile, null);
     }
 }

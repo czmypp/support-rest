@@ -1,5 +1,6 @@
 package com.hitotek.support.v1.support;
 
+import com.hitotek.support.v1.core.AbstractRestSupport;
 import com.hitotek.support.v1.factory.DataFactory;
 import core.Data;
 import org.apache.logging.log4j.util.Strings;
@@ -23,7 +24,10 @@ public interface ResourceManager {
 
     String TYPE_IMAGE = "img";
 
-    default ResponseEntity<Data> upload(MultipartFile multipartFile) throws IOException {
+    default ResponseEntity<Data> upload(MultipartFile multipartFile, AbstractRestSupport.Callback<File> callback) throws IOException {
+        if (null != callback) {
+            callback.before();
+        }
         String filename = multipartFile.getOriginalFilename();
         String contentType = multipartFile.getContentType();
 
@@ -115,6 +119,10 @@ public interface ResourceManager {
         File file = new File(resultFileName);
 
         multipartFile.transferTo(file);
+
+        if (null != callback) {
+            callback.beforeReturn(file);
+        }
 
         return ResponseEntity
                 .status(HttpStatus.OK)

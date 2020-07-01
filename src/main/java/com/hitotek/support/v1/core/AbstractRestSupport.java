@@ -345,7 +345,7 @@ public abstract class AbstractRestSupport<T, S extends IService<T>> {
      *
      * @param <T>
      */
-    protected interface Callback<T> {
+    public interface Callback<T> {
         /**
          * 保存数据之前
          */
