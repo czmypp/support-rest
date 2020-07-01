@@ -360,7 +360,6 @@ public abstract class AbstractRestSupport<T, S extends IService<T>> {
         void beforeReturn(T t);
     }
 
-
     /**
      * 创建实体
      *
