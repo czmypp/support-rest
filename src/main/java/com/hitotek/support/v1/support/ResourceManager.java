@@ -129,7 +129,7 @@ public interface ResourceManager {
                 .body(DataFactory
                         .createSuccess()
                         .plugin()
-                        .data(fileName)
+                        .data(resultFileName.replaceAll(store, ""))
                         .attach()
                 );
     }
