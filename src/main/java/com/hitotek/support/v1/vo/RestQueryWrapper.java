@@ -1,10 +1,16 @@
 package com.hitotek.support.v1.vo;
 
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import core.MultipartData;
 import lombok.Data;
+import org.apache.logging.log4j.util.Strings;
+import weapon.EntityWeapons;
+import weapon.KeyWeapons;
 
 import javax.validation.Valid;
-import java.util.Map;
+import java.lang.reflect.Field;
+import java.util.*;
 
 /**
  * @author 4everlynn
@@ -20,7 +26,7 @@ public class RestQueryWrapper {
     @Valid
     private Map<String, MultipartData> query;
 
-    private String [] select;
+    private String[] select;
 
     /**
      * 当前页码
