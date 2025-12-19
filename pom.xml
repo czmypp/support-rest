@@ -6,7 +6,7 @@
 
     <groupId>com.hitotek</groupId>
     <artifactId>support-rest</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
+    <version>1.0.2-SNAPSHOT</version>
     <build>
         <plugins>
             <plugin>
@@ -30,9 +30,9 @@
         <dependency>
             <groupId>com.google.guava</groupId>
             <artifactId>guava</artifactId>
-            <version>26.0-jre</version>
+            <version>22.0</version>
+            <scope>provided</scope>
         </dependency>
-
         <dependency>
             <groupId>com.baomidou</groupId>
             <artifactId>mybatis-plus-boot-starter</artifactId>
@@ -42,7 +42,15 @@
         <dependency>
             <groupId>com.disware</groupId>
             <artifactId>multipart-core</artifactId>
-            <version>1.0-20200623.115043-1</version>
+            <version>1.0.4-RELEASE</version>
+        </dependency>
+
+        <!--使用 lombok 简化 Java 代码-->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>1.18.10</version>
+            <scope>compile</scope>
         </dependency>
 
         <dependency>
@@ -62,13 +70,12 @@
         <repository>
             <id>nexus-releases</id>
             <name>Releases name</name>
-            <url>http://nexus.hitotek.com/repository/hitotek-releases/</url>
+            <url>http://dagen-tec.com:9678/repository/dagen-release/</url>
         </repository>
         <snapshotRepository>
             <id>nexus-snapshots</id>
             <name>snapshots name</name>
-            <url>http://nexus.hitotek.com/repository/hitotek-snapshots/</url>
+            <url>http://dagen-tec.com:9678/repository/dagen-snapshot/</url>
         </snapshotRepository>
     </distributionManagement>
-
 </project>

@@ -1,7 +1,5 @@
 package com.hitotek.support.v1.support;
 
-import lombok.Data;
-import lombok.experimental.Accessors;
 import org.apache.logging.log4j.util.Strings;
 
 /**

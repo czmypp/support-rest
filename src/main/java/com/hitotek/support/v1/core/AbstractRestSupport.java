@@ -216,7 +216,6 @@ public abstract class AbstractRestSupport<T, S extends IService<T>> {
         if (bindingResult.hasFieldErrors()) {
             return Core.verify(bindingResult);
         }
-
         if (null != callback) {
             try {
                 callback.before();

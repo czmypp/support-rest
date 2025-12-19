@@ -4,6 +4,7 @@ import lombok.Data;
 
 import javax.validation.constraints.Size;
 import java.util.List;
+import java.util.Map;
 
 /**
  * @author 4everlynn
@@ -65,7 +66,7 @@ public class Query {
     /**
      * 排序
      */
-    private String sort;
+    private Map<String, List<Map<String, String>>> orderBy;
 
     /**
      * sql between

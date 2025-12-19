@@ -38,6 +38,10 @@ public class QueryResult<T> {
     private QueryResult() {
     }
 
+    private QueryResult(Integer dialect) {
+        this.dialect = dialect;
+    }
+
     private String getAlias(String key) {
         if (PSQL.equals(this.dialect())) {
             return "\"".concat(key).concat("\"");
@@ -48,7 +52,7 @@ public class QueryResult<T> {
     }
 
     private Integer dialect() {
-        return PSQL;
+        return this.dialect;
     }
 
 
@@ -159,7 +163,7 @@ public class QueryResult<T> {
                 // 大于等于
                 Object gte = multipartData.getPart("gte", type);
                 if (Objects.nonNull(gte)) {
-                    wrapper.and(qw -> qw.lt(key, gte).or().eq(key, gte));
+                    wrapper.and(qw -> qw.gt(key, gte).or().eq(key, gte));
                 }
 
                 // 不等于
@@ -180,17 +184,6 @@ public class QueryResult<T> {
                 Object[] nin = reflex(multipartData.getStringPart("nin"), type);
                 wrapper.notIn(!Objects.isNull(nin), key, nin);
 
-                String sort = multipartData.getStringPart("sort");
-
-                // sort
-                if (Strings.isNotEmpty(sort)) {
-                    if (ASC.equals(sort)) {
-                        wrapper.orderByAsc(key);
-                    }
-                    if (DESC.equals(sort)) {
-                        wrapper.orderByDesc(key);
-                    }
-                }
                 // between
                 Object[] between = reflex(multipartData.getStringPart("between"), type);
                 // 判断是否有两个值组成范围，超过两个数据只取前两个值
@@ -198,6 +191,7 @@ public class QueryResult<T> {
                     wrapper.between(key, between[0], between[1]);
                 }
             }
+
         }
 
         queryResult.setPage(page);
